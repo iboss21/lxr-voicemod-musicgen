@@ -1,0 +1,12 @@
+{
+  "_comment": "Point the engine at Like A King Inc's private model mirror instead of the upstream public repos. Activate with ACESTEP_MODEL_REPO_OVERRIDES=configs/model_repos/laki-muz.json and a HF_TOKEN that can read these repos. Any model not listed here falls back to its upstream default, so this file only needs the variants actually mirrored.",
+
+  "acestep-v15-turbo": "iBossonline/laki-muz",
+  "acestep-5Hz-lm-1.7B": "iBossonline/laki-muz",
+  "vae": "iBossonline/laki-muz",
+  "Qwen3-Embedding-0.6B": "iBossonline/laki-muz",
+
+  "acestep-v15-xl-base": "iBossonline/laki-muz-v15-xl-base",
+  "acestep-v15-xl-turbo": "iBossonline/laki-muz-v15-xl-turbo",
+  "acestep-v15-xl-sft": "iBossonline/laki-muz-v15-xl-sft"
+}

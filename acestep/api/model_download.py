@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import os
 
+from acestep.model_repo_overrides import resolve_repo_id
+
 
 MODEL_REPO_MAPPING = {
     "acestep-v15-turbo": "ACE-Step/Ace-Step1.5",
@@ -18,6 +20,24 @@ MODEL_REPO_MAPPING = {
 }
 
 DEFAULT_REPO_ID = "ACE-Step/Ace-Step1.5"
+
+# Models that live *inside* a single bundled repo alongside the other core
+# components (vae/, the text encoder, the default LM) rather than in a repo
+# of their own. For these, the snapshot is downloaded to the checkpoints
+# root so each component lands in its own subdirectory.
+#
+# This is keyed on the model name, not on the repo id: a deployment can
+# point these at a mirrored bundle under a different name (see
+# acestep.model_repo_overrides), and that mirror is still a bundle. Testing
+# `repo_id == "ACE-Step/Ace-Step1.5"` instead — as this did previously —
+# silently mis-lays-out every override'd bundle, nesting the whole thing one
+# directory too deep so nothing is found at load time.
+UNIFIED_REPO_MODELS = frozenset({
+    "acestep-v15-turbo",
+    "acestep-5Hz-lm-1.7B",
+    "vae",
+    "Qwen3-Embedding-0.6B",
+})
 
 
 def can_access_google(timeout: float = 3.0) -> bool:
@@ -41,7 +61,7 @@ def download_from_huggingface(repo_id: str, local_dir: str, model_name: str) -> 
 
     from huggingface_hub import snapshot_download
 
-    is_unified_repo = repo_id == DEFAULT_REPO_ID or repo_id == "ACE-Step/Ace-Step1.5"
+    is_unified_repo = model_name in UNIFIED_REPO_MODELS
 
     if is_unified_repo:
         download_dir = local_dir
@@ -65,7 +85,7 @@ def download_from_modelscope(repo_id: str, local_dir: str, model_name: str) -> s
 
     from modelscope import snapshot_download
 
-    is_unified_repo = repo_id == DEFAULT_REPO_ID or repo_id == "ACE-Step/Ace-Step1.5"
+    is_unified_repo = model_name in UNIFIED_REPO_MODELS
 
     if is_unified_repo:
         download_dir = local_dir
@@ -101,7 +121,7 @@ def ensure_model_downloaded(model_name: str, checkpoint_dir: str) -> str:
         print(f"[Model Download] Model {model_name} already exists at {model_path}")
         return model_path
 
-    repo_id = MODEL_REPO_MAPPING.get(model_name, DEFAULT_REPO_ID)
+    repo_id = resolve_repo_id(model_name, MODEL_REPO_MAPPING.get(model_name, DEFAULT_REPO_ID))
     print(f"[Model Download] Model {model_name} not found, checking network...")
 
     prefer_source = os.environ.get("ACESTEP_DOWNLOAD_SOURCE", "").lower()

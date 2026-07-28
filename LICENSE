@@ -1,21 +1,82 @@
-MIT License
+LICENSE
+=======
 
-Copyright (c) 2026 ACEStep
+This repository contains two categories of material, licensed differently.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. Original upstream work — MIT License
+---------------------------------------
+
+This project began as, and remains a derivative of, the ACE-Step 1.5
+project. Everything inherited from that project stays under its original
+MIT License, reproduced here in full as that license requires. See NOTICE
+for the same notice in its compliance context.
+
+    MIT License
+
+    Copyright (c) 2026 ACEStep
+
+    Permission is hereby granted, free of charge, to any person obtaining a
+    copy of this software and associated documentation files (the
+    "Software"), to deal in the Software without restriction, including
+    without limitation the rights to use, copy, modify, merge, publish,
+    distribute, sublicense, and/or sell copies of the Software, and to
+    permit persons to whom the Software is furnished to do so, subject to
+    the following conditions:
+
+    The above copyright notice and this permission notice shall be included
+    in all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+    OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+    IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+    CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+    TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+    SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+2. Modifications and additions — Proprietary
+--------------------------------------------
+
+Copyright (c) 2026 Like A King Inc. All Rights Reserved.
+
+All modifications, additions, and new files contributed to this repository
+by Like A King Inc — including but not limited to fine-tuned or further
+trained model weights produced by Like A King Inc, deployment
+configuration, and integration code — are the proprietary and confidential
+property of Like A King Inc and are NOT covered by the MIT License above.
+
+The MIT License expressly permits sublicensing, so distributing a
+derivative work under different terms is allowed; what it does not permit
+is removing the upstream copyright notice, which is why section 1 remains
+above.
+
+No part of the Like A King Inc material may be copied, modified, merged,
+published, distributed, sublicensed, or sold without prior written
+permission of Like A King Inc, except as expressly authorized in writing.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+
+A note on what this means in practice
+-------------------------------------
+
+- Commercial use of this software is permitted. The MIT License allows it
+  outright, with no royalty and no permission required.
+- Nothing here requires the upstream project's name to appear in any
+  product, user interface, website, marketing material, or customer-facing
+  documentation built on this software. Attribution lives in this file and
+  in NOTICE, which ship with the source, not with the service.
+- Model weights fine-tuned by Like A King Inc on its own data are its own
+  derivative work under section 2.
+
+This summary is provided for orientation and is not legal advice. Have a
+licensed attorney review the arrangement before relying on it in a
+fundraise, acquisition, or dispute.
