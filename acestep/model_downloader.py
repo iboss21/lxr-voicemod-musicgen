@@ -283,8 +283,28 @@ def _smart_download(
 # =============================================================================
 # Model Registry
 # =============================================================================
-# Main model contains core components (vae, text_encoder, default DiT)
+# Main model contains core components (vae, text_encoder, default DiT).
+# Deployments can redirect this (and any SUBMODEL_REGISTRY entry) to a
+# mirror via ACESTEP_MODEL_REPO_OVERRIDES — see acestep/model_repo_overrides.py.
 MAIN_MODEL_REPO = "ACE-Step/Ace-Step1.5"
+
+
+def _main_model_repo() -> str:
+    """Main-model repo id, honouring any configured deployment override."""
+
+    from acestep.model_repo_overrides import resolve_repo_id
+
+    # Keyed on "acestep-v15-turbo" (the default DiT) so a single override
+    # entry redirects the whole bundle consistently with model_download.py.
+    return resolve_repo_id("acestep-v15-turbo", MAIN_MODEL_REPO)
+
+
+def _submodel_repo(model_name: str) -> str:
+    """Sub-model repo id, honouring any configured deployment override."""
+
+    from acestep.model_repo_overrides import resolve_repo_id
+
+    return resolve_repo_id(model_name, SUBMODEL_REGISTRY[model_name])
 
 # Sub-models that can be downloaded separately into the checkpoints directory
 SUBMODEL_REGISTRY: Dict[str, str] = {
@@ -474,12 +494,13 @@ def download_main_model(
     if not force and check_main_model_exists(checkpoints_dir):
         return True, f"Main model already exists at {checkpoints_dir}"
 
-    print(f"Downloading main model from {MAIN_MODEL_REPO}...")
+    main_repo = _main_model_repo()
+    print(f"Downloading main model from {main_repo}...")
     print(f"Destination: {checkpoints_dir}")
     print("This may take a while depending on your internet connection...")
 
     # Use smart download with automatic fallback
-    success, msg = _smart_download(MAIN_MODEL_REPO, checkpoints_dir, token, prefer_source)
+    success, msg = _smart_download(main_repo, checkpoints_dir, token, prefer_source)
     if success:
         # Sync model code files for all DiT components in the main model
         for component in MAIN_MODEL_COMPONENTS:
@@ -527,7 +548,7 @@ def download_submodel(
     if not force and model_path.exists():
         return True, f"Model '{model_name}' already exists at {model_path}"
 
-    repo_id = SUBMODEL_REGISTRY[model_name]
+    repo_id = _submodel_repo(model_name)
 
     print(f"Downloading {model_name} from {repo_id}...")
     print(f"Destination: {model_path}")
